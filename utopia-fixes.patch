@@ -1,0 +1,58 @@
+diff --git a/extensions/utopia/index.ts b/extensions/utopia/index.ts
+index dca61e9b8..4b5ca7f16 100644
+--- a/extensions/utopia/index.ts
++++ b/extensions/utopia/index.ts
+@@ -1,5 +1,5 @@
+-import type { OpenClawPluginApi } from "openclaw/plugin-sdk";
+-import { emptyPluginConfigSchema } from "openclaw/plugin-sdk";
++import type { OpenClawPluginApi } from "openclaw/plugin-sdk/core";
++import { emptyPluginConfigSchema } from "openclaw/plugin-sdk/core";
+ import { utopiaPlugin } from "./src/channel.js";
+ import { setUtopiaRuntime } from "./src/runtime.js";
+ 
+diff --git a/extensions/utopia/package.json b/extensions/utopia/package.json
+index 027e1b1a0..211456a12 100644
+--- a/extensions/utopia/package.json
++++ b/extensions/utopia/package.json
+@@ -25,7 +25,7 @@
+       "quickstartAllowFrom": true
+     },
+     "install": {
+-      "npmSpec": "utopia",
++      "npmSpec": "@openclaw/utopia",
+       "localPath": "extensions/utopia",
+       "defaultChoice": "npm"
+     }
+diff --git a/extensions/utopia/src/channel.ts b/extensions/utopia/src/channel.ts
+index cdcf391ad..8271283c6 100644
+--- a/extensions/utopia/src/channel.ts
++++ b/extensions/utopia/src/channel.ts
+@@ -1,12 +1,14 @@
+ import {
+   buildChannelConfigSchema,
+-  collectStatusIssuesFromLastError,
+-  createDefaultChannelRuntimeState,
+   DEFAULT_ACCOUNT_ID,
+-  dispatchInboundReplyWithBase,
+   formatPairingApproveHint,
+   type ChannelPlugin,
+-} from "openclaw/plugin-sdk";
++} from "openclaw/plugin-sdk/core";
++import {
++  collectStatusIssuesFromLastError,
++  createDefaultChannelRuntimeState,
++} from "openclaw/plugin-sdk/signal-core";
++import { dispatchInboundReplyWithBase } from "openclaw/plugin-sdk/irc";
+ import { UtopiaConfigSchema } from "./config-schema.js";
+ import { getUtopiaRuntime } from "./runtime.js";
+ import {
+diff --git a/extensions/utopia/src/config-schema.ts b/extensions/utopia/src/config-schema.ts
+index e6b87d737..da2f0673c 100644
+--- a/extensions/utopia/src/config-schema.ts
++++ b/extensions/utopia/src/config-schema.ts
+@@ -1,4 +1,4 @@
+-import { MarkdownConfigSchema, buildChannelConfigSchema } from "openclaw/plugin-sdk";
++import { MarkdownConfigSchema, buildChannelConfigSchema } from "openclaw/plugin-sdk/channel-config-schema";
+ import { z } from "zod";
+ 
+ const allowFromEntry = z.union([z.string(), z.number()]);
