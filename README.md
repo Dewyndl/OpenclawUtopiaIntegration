@@ -1,23 +1,26 @@
-# OpenclawUtopiaIntegration
+# OpenClaw Utopia Messenger Integration
 
-OpenClaw extension prototype for integrating Utopia Messenger as a channel.
+TypeScript OpenClaw channel extension prototype integrating Utopia Messenger API with gateway routing.
 
-## Structure
+## What it demonstrates
 
-- `extension/` - TypeScript OpenClaw Utopia channel extension package.
-- `docs/` - API and integration notes.
-- `test-guide/` - manual setup and verification guide.
-- `utopi-setup-guide.md` - gateway configuration walkthrough.
+- API/channel integration work
+- TypeScript service structure
+- Messaging gateway concepts
+- Routing external provider events into an assistant/workflow system
+- Practical automation/integration architecture
 
-## Development
+## Portfolio value
 
-```bash
-cd extension
-npm install
-```
+Useful as an integration/automation portfolio piece: connecting an external messenger/API to an existing routing system.
 
-The extension expects a running Utopia client/API and OpenClaw gateway configuration. Use placeholders in the docs and local environment variables for real API tokens.
+## Tech stack
 
-## Security
+- TypeScript
+- Node.js ecosystem
+- OpenClaw channel/gateway concepts
+- Utopia Messenger API integration concepts
 
-Real Utopia API tokens and local OpenClaw clone history are excluded from this public version.
+## Status
+
+Public portfolio prototype. Architecture diagram and setup screenshots are good next additions.
